@@ -20,3 +20,6 @@ export type {
 
 // Utilities
 export { EventBus, parsePath, extractParams, parseQuery, $, $$, createElement, eventBus } from './utils.js';
+
+// Template Engine
+export { TemplateEngine } from './template-engine.js';
