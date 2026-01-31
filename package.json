@@ -1,0 +1,56 @@
+{
+  "name": "simplicity",
+  "version": "1.0.0",
+  "description": "A client-side JS framework bringing Flask/Django concepts to the browser",
+  "type": "module",
+  "main": "dist/simplicity.esm.js",
+  "module": "dist/simplicity.esm.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/simplicity.esm.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./css": "./dist/simplicity.css"
+  },
+  "files": [
+    "dist/"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aneesha/simplicity.git"
+  },
+  "keywords": [
+    "framework",
+    "client-side",
+    "routing",
+    "templates",
+    "mvc"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/aneesha/simplicity/issues"
+  },
+  "homepage": "https://github.com/aneesha/simplicity#readme",
+  "dependencies": {
+    "@picocss/pico": "^2.1.1",
+    "nunjucks": "^3.2.4"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^27.0.0",
+    "@types/nunjucks": "^3.2.6",
+    "@vitest/coverage-v8": "^4.0.18",
+    "esbuild": "^0.27.2",
+    "jsdom": "^27.4.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  }
+}
