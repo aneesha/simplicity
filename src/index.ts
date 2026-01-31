@@ -23,3 +23,6 @@ export { EventBus, parsePath, extractParams, parseQuery, $, $$, createElement, e
 
 // Template Engine
 export { TemplateEngine } from './template-engine.js';
+
+// Router
+export { Router } from './router.js';
