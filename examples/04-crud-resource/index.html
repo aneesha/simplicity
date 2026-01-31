@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simplicity - CRUD Resource</title>
+  <link rel="stylesheet" href="../../dist/simplicity.css">
+</head>
+<body>
+  <div id="app"></div>
+
+  <script src="../../dist/simplicity.iife.js"></script>
+  <script>
+    const app = new Simplicity('#app');
+
+    // Shared layout
+    app.layout('default', `
+      <header>
+        <nav>
+          <ul>
+            <li><strong>User Manager</strong></li>
+          </ul>
+          <ul>
+            <li><a href="#/">Home</a></li>
+            <li><a href="#/users">Users</a></li>
+          </ul>
+        </nav>
+      </header>
+      <main>
+        {% block content %}{% endblock %}
+      </main>
+      <footer>
+        <p>Data from <a href="https://jsonplaceholder.typicode.com" target="_blank">JSONPlaceholder</a></p>
+      </footer>
+    `);
+
+    // Home route
+    app.template('home', `
+      {% extends "default" %}
+      {% block content %}
+        <h1>CRUD Resource Demo</h1>
+        <p>This example uses <code>app.resource()</code> to automatically generate routes and
+        templates for a Users resource with full CRUD operations.</p>
+        <p>The resource generates:</p>
+        <ul>
+          <li><strong>List</strong> — <code>#/users</code></li>
+          <li><strong>Create</strong> — <code>#/users/new</code></li>
+          <li><strong>Detail</strong> — <code>#/users/:id</code></li>
+          <li><strong>Edit</strong> — <code>#/users/:id/edit</code></li>
+          <li><strong>Delete</strong> — <code>#/users/:id/delete</code></li>
+        </ul>
+        <a href="#/users" role="button">View Users</a>
+      {% endblock %}
+    `);
+
+    app.route('/', 'home');
+
+    // Register Users resource — auto-generates 5 routes and templates
+    app.resource('https://jsonplaceholder.typicode.com/users', {
+      name: 'users',
+      layout: 'default',
+      fields: [
+        { name: 'name', label: 'Full Name', type: 'text', required: true, placeholder: 'John Doe' },
+        { name: 'email', label: 'Email', type: 'email', required: true, placeholder: 'john@example.com' },
+        { name: 'phone', label: 'Phone', type: 'text', placeholder: '555-1234' },
+        { name: 'website', label: 'Website', type: 'url', placeholder: 'https://example.com' },
+      ],
+    });
+
+    app.start();
+  </script>
+</body>
+</html>

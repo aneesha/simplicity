@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simplicity - Multi Page</title>
+  <link rel="stylesheet" href="../../dist/simplicity.css">
+</head>
+<body>
+  <div id="app"></div>
+
+  <script src="../../dist/simplicity.iife.js"></script>
+  <script>
+    const app = new Simplicity('#app');
+
+    // Shared layout with navigation
+    app.layout('default', `
+      <header>
+        <nav>
+          <ul>
+            <li><strong>Simplicity Blog</strong></li>
+          </ul>
+          <ul>
+            <li><a href="#/">Home</a></li>
+            <li><a href="#/posts">Posts</a></li>
+            <li><a href="#/about">About</a></li>
+          </ul>
+        </nav>
+      </header>
+      <main>
+        {% block content %}{% endblock %}
+      </main>
+      <footer>
+        <p>Built with Simplicity</p>
+      </footer>
+    `);
+
+    // Home page
+    app.template('home', `
+      {% extends "default" %}
+      {% block content %}
+        <h1>Welcome</h1>
+        <p>This example demonstrates multi-page routing with data fetching from JSONPlaceholder.</p>
+        <a href="#/posts" role="button">Browse Posts</a>
+      {% endblock %}
+    `);
+
+    // Posts list (fetches from JSONPlaceholder)
+    app.template('posts', `
+      {% extends "default" %}
+      {% block content %}
+        <h1>Posts</h1>
+        <table>
+          <thead>
+            <tr><th>#</th><th>Title</th><th></th></tr>
+          </thead>
+          <tbody>
+            {% for post in posts %}
+            <tr>
+              <td>{{ post.id }}</td>
+              <td>{{ post.title }}</td>
+              <td><a href="#/posts/{{ post.id }}">Read</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% endblock %}
+    `);
+
+    // Single post detail
+    app.template('post-detail', `
+      {% extends "default" %}
+      {% block content %}
+        <article>
+          <header>
+            <h1>{{ post.title }}</h1>
+            <p><small>Post #{{ post.id }} by User #{{ post.userId }}</small></p>
+          </header>
+          <p>{{ post.body }}</p>
+        </article>
+        <h2>Comments</h2>
+        {% for comment in comments %}
+        <article>
+          <header>
+            <strong>{{ comment.name }}</strong>
+            <small>{{ comment.email }}</small>
+          </header>
+          <p>{{ comment.body }}</p>
+        </article>
+        {% endfor %}
+        <a href="#/posts">&larr; Back to Posts</a>
+      {% endblock %}
+    `);
+
+    // About page
+    app.template('about', `
+      {% extends "default" %}
+      {% block content %}
+        <h1>About</h1>
+        <p>This is a demo of Simplicity's multi-page routing with template inheritance.</p>
+        <ul>
+          <li>Hash-based routing</li>
+          <li>Nunjucks template inheritance (extends/block)</li>
+          <li>Async data fetching from JSONPlaceholder API</li>
+          <li>Pico CSS classless styling</li>
+        </ul>
+      {% endblock %}
+    `);
+
+    // 404 page
+    app.template('404', `
+      {% extends "default" %}
+      {% block content %}
+        <h1>404 - Not Found</h1>
+        <p>The page you're looking for doesn't exist.</p>
+        <a href="#/" role="button">Go Home</a>
+      {% endblock %}
+    `);
+
+    // Routes
+    app.route('/', 'home');
+
+    app.route('/posts', 'posts', async (ctx) => {
+      const posts = await ctx.fetchJson('https://jsonplaceholder.typicode.com/posts?_limit=10');
+      return { posts };
+    });
+
+    app.route('/posts/:id', 'post-detail', async (ctx) => {
+      const [post, comments] = await Promise.all([
+        ctx.fetchJson(`https://jsonplaceholder.typicode.com/posts/${ctx.params.id}`),
+        ctx.fetchJson(`https://jsonplaceholder.typicode.com/posts/${ctx.params.id}/comments`)
+      ]);
+      return { post, comments };
+    });
+
+    app.route('/about', 'about');
+    app.route('*', '404');
+
+    app.start();
+  </script>
+</body>
+</html>

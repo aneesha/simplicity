@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simplicity - Sections</title>
+  <link rel="stylesheet" href="../../dist/simplicity.css">
+</head>
+<body>
+  <div id="app"></div>
+
+  <script src="../../dist/simplicity.iife.js"></script>
+  <script>
+    const app = new Simplicity('#app');
+
+    // Dashboard with named sections that can be updated independently
+    app.template('dashboard', `
+      <header>
+        <nav>
+          <ul>
+            <li><strong>Dashboard</strong></li>
+          </ul>
+          <ul>
+            <li><button id="refresh-stats" class="outline">Refresh Stats</button></li>
+            <li><button id="refresh-feed" class="outline">Refresh Feed</button></li>
+          </ul>
+        </nav>
+      </header>
+      <main>
+        <h1>{{ title }}</h1>
+        <div class="grid">
+          <div data-section="stats">
+            <h2>Statistics</h2>
+            <p>Users: <strong>{{ stats.users }}</strong></p>
+            <p>Posts: <strong>{{ stats.posts }}</strong></p>
+            <p>Comments: <strong>{{ stats.comments }}</strong></p>
+          </div>
+          <div data-section="feed">
+            <h2>Recent Activity</h2>
+            {% for item in feed %}
+            <article>
+              <p><strong>{{ item.title }}</strong></p>
+              <small>{{ item.body | truncate(80) }}</small>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+      </main>
+    `);
+
+    // Helper to generate random stats
+    function randomStats() {
+      return {
+        users: Math.floor(Math.random() * 1000) + 100,
+        posts: Math.floor(Math.random() * 5000) + 500,
+        comments: Math.floor(Math.random() * 20000) + 2000,
+      };
+    }
+
+    // Stats section template (for partial updates)
+    app.template('stats-section', `
+      <h2>Statistics</h2>
+      <p>Users: <strong>{{ stats.users }}</strong></p>
+      <p>Posts: <strong>{{ stats.posts }}</strong></p>
+      <p>Comments: <strong>{{ stats.comments }}</strong></p>
+      <small>Updated at {{ timestamp }}</small>
+    `);
+
+    // Feed section template (for partial updates)
+    app.template('feed-section', `
+      <h2>Recent Activity</h2>
+      {% for item in feed %}
+      <article>
+        <p><strong>{{ item.title }}</strong></p>
+        <small>{{ item.body | truncate(80) }}</small>
+      </article>
+      {% endfor %}
+      <small>Updated at {{ timestamp }}</small>
+    `);
+
+    app.route('/', 'dashboard', async (ctx) => {
+      const [feed] = await Promise.all([
+        ctx.fetchJson('https://jsonplaceholder.typicode.com/posts?_limit=3'),
+      ]);
+      return {
+        title: 'Dashboard',
+        stats: randomStats(),
+        feed,
+      };
+    });
+
+    app.start();
+
+    // Set up section refresh buttons using event delegation
+    app.delegate('click', '#refresh-stats', () => {
+      const engine = app.getTemplateEngine();
+      const html = engine.render('stats-section', {
+        stats: randomStats(),
+        timestamp: new Date().toLocaleTimeString(),
+      });
+      app.renderSection('stats', html);
+    });
+
+    app.delegate('click', '#refresh-feed', async () => {
+      const http = app.getHttp();
+      const offset = Math.floor(Math.random() * 90);
+      const feed = await http.get(`https://jsonplaceholder.typicode.com/posts?_start=${offset}&_limit=3`);
+      const engine = app.getTemplateEngine();
+      const html = engine.render('feed-section', {
+        feed,
+        timestamp: new Date().toLocaleTimeString(),
+      });
+      app.renderSection('feed', html);
+    });
+  </script>
+</body>
+</html>

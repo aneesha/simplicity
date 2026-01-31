@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simplicity - Hello World</title>
+  <link rel="stylesheet" href="../../dist/simplicity.css">
+</head>
+<body>
+  <div id="app"></div>
+
+  <script src="../../dist/simplicity.iife.js"></script>
+  <script>
+    const app = new Simplicity('#app');
+
+    app.template('home', `
+      <header>
+        <nav>
+          <ul>
+            <li><strong>Simplicity</strong></li>
+          </ul>
+        </nav>
+      </header>
+      <main>
+        <h1>{{ title }}</h1>
+        <p>{{ message }}</p>
+        <p>This is the simplest possible Simplicity app — one route, one template.</p>
+      </main>
+    `);
+
+    app.route('/', 'home', () => ({
+      title: 'Hello World!',
+      message: 'Welcome to Simplicity — client-side development made simple.'
+    }));
+
+    app.start();
+  </script>
+</body>
+</html>
