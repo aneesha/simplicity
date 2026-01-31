@@ -35,3 +35,9 @@ export { View } from './view.js';
 
 // HTTP Client
 export { HttpClient } from './http-client.js';
+
+// Resource
+export { registerResource } from './resource.js';
+
+// App
+export { Simplicity } from './app.js';
