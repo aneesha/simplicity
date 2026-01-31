@@ -86,6 +86,16 @@ export class TemplateEngine {
     this.env.addGlobal(name, value);
   }
 
+  /** Register a template by fetching its content from a URL */
+  async registerFromUrl(name: string, url: string): Promise<void> {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Failed to load template "${name}" from ${url}: ${response.status} ${response.statusText}`);
+    }
+    const content = await response.text();
+    this.register(name, content);
+  }
+
   /** Get the underlying Nunjucks environment for advanced usage */
   getEnvironment(): nunjucks.Environment {
     return this.env;

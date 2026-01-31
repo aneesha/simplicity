@@ -12,6 +12,7 @@ A client-side JavaScript framework that brings Flask/Django concepts to the brow
 - **CSS transitions** — Built-in fade, slide-left, slide-up with per-route overrides
 - **Event delegation** — Click/submit handlers that survive innerHTML replacements
 - **HTTP client** — Fetch wrapper with JSON/HTML methods and interceptors
+- **File templates** — Load templates from `.html` files via `fetch()` with auto-loading
 - **Pico CSS** — Classless styling out of the box
 
 ## Quick Start
@@ -73,8 +74,10 @@ const app = new Simplicity('#app');
 // With config
 const app = new Simplicity({
   el: '#app',
-  mode: 'hash',          // 'hash' (default) or 'history'
-  transition: 'fade',    // default transition: 'none' | 'fade' | 'slide-left' | 'slide-up'
+  mode: 'hash',              // 'hash' (default) or 'history'
+  transition: 'fade',        // default transition: 'none' | 'fade' | 'slide-left' | 'slide-up'
+  templateDir: './templates', // base directory for template files
+  preloadTemplates: true,    // eagerly load all route templates on start()
   http: {
     baseUrl: 'https://api.example.com',
     headers: { 'Authorization': 'Bearer token' }
@@ -113,6 +116,46 @@ When called with one argument, renders and returns the template HTML:
 ```js
 const html = app.template('home'); // renders with empty context
 ```
+
+### `app.loadTemplate(name, path?)`
+
+Load a template from a file via `fetch()`. By default fetches from `{templateDir}/{name}.html`.
+
+```js
+// Load from default template directory
+await app.loadTemplate('home');         // fetches ./templates/home.html
+
+// Load from custom path
+await app.loadTemplate('header', '/partials/header.html');
+```
+
+### `app.loadTemplates(...names)`
+
+Load multiple templates in parallel.
+
+```js
+await app.loadTemplates('home', 'about', 'contact');
+```
+
+### Auto-Loading Templates
+
+When `templateDir` is set, Simplicity automatically fetches templates from files when a route references a template that hasn't been registered inline. This means you can define routes without calling `app.template()` — templates are loaded on demand.
+
+```js
+const app = new Simplicity({
+  el: '#app',
+  templateDir: './templates',
+});
+
+// No app.template() call — 'home' will be fetched from ./templates/home.html
+app.route('/', 'home', () => ({ title: 'Hello' }));
+
+await app.start();
+```
+
+If `preloadTemplates: true` is set, all unregistered route templates are fetched during `start()` rather than on first visit.
+
+**Note:** File templates require a web server (e.g., `npx serve .`) since `fetch()` doesn't work with `file://` URLs.
 
 ### `app.route(pattern, template, handler?, transition?)`
 
@@ -366,8 +409,9 @@ The `examples/` directory contains self-contained demos:
 | `03-server-sections` | Partial section updates |
 | `04-crud-resource` | Full CRUD with `app.resource()` |
 | `05-transitions` | Route transition effects |
+| `06-file-templates` | Templates loaded from `.html` files |
 
-Open any example's `index.html` directly in a browser (no server needed).
+Examples 01-05 can be opened directly in a browser. Example 06 requires a web server (`npx serve .`) since it uses `fetch()` to load template files.
 
 ## Development
 
@@ -408,7 +452,7 @@ simplicity/
 │   ├── app.ts                # Simplicity class (main orchestrator)
 │   └── index.ts              # Barrel export
 ├── tests/                    # Vitest tests (mirrors src/ 1:1)
-├── examples/                 # 5 self-contained HTML demos
+├── examples/                 # 6 self-contained HTML demos
 ├── dist/                     # Built output (ESM, IIFE, CSS, declarations)
 ├── build.mjs                 # esbuild build script
 ├── tsconfig.json

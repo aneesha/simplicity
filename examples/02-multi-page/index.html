@@ -5,6 +5,72 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Simplicity - Multi Page</title>
   <link rel="stylesheet" href="../../dist/simplicity.css">
+  <style>
+    :root {
+      --pico-primary: #1565c0;
+      --pico-primary-hover: #0d47a1;
+    }
+    body { background: #f5f7fa; margin: 0; }
+    nav {
+      background: linear-gradient(135deg, #1565c0, #0d47a1);
+      padding: 0.75rem 1.5rem;
+      border-radius: 0 0 12px 12px;
+    }
+    nav ul li strong, nav ul li a { color: #fff; }
+    nav ul li a:hover { color: #bbdefb; }
+    main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    h1 { color: #1565c0; }
+    .hero {
+      background: linear-gradient(135deg, #1565c0, #1e88e5);
+      color: #fff;
+      padding: 3rem 2rem;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .hero h1 { color: #fff; }
+    .hero p { color: rgba(255,255,255,0.9); }
+    .hero a[role="button"] {
+      background: #fff;
+      color: #1565c0;
+      border: none;
+      font-weight: 600;
+    }
+    .hero a[role="button"]:hover { background: #e3f2fd; }
+    article {
+      background: #fff;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      border-left: 3px solid #1565c0;
+    }
+    article header strong { color: #1565c0; }
+    table {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    thead { background: #1565c0; }
+    thead th { color: #fff; }
+    tbody tr:hover { background: #e3f2fd; }
+    code {
+      background: #e3f2fd;
+      color: #0d47a1;
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: #78909c;
+      font-size: 0.9rem;
+      border-top: 1px solid #e0e0e0;
+      margin-top: 2rem;
+    }
+  </style>
 </head>
 <body>
   <div id="app"></div>
@@ -39,9 +105,11 @@
     app.template('home', `
       {% extends "default" %}
       {% block content %}
-        <h1>Welcome</h1>
-        <p>This example demonstrates multi-page routing with data fetching from JSONPlaceholder.</p>
-        <a href="#/posts" role="button">Browse Posts</a>
+        <div class="hero">
+          <h1>Welcome</h1>
+          <p>This example demonstrates multi-page routing with data fetching from JSONPlaceholder.</p>
+          <a href="#/posts" role="button">Browse Posts</a>
+        </div>
       {% endblock %}
     `);
 

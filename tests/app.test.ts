@@ -81,9 +81,9 @@ describe('Simplicity App', () => {
   });
 
   describe('start', () => {
-    it('should throw if root element not found', () => {
+    it('should throw if root element not found', async () => {
       app = new Simplicity('#nonexistent');
-      expect(() => app.start()).toThrow('Root element "#nonexistent" not found');
+      await expect(app.start()).rejects.toThrow('Root element "#nonexistent" not found');
     });
 
     it('should render initial route on start', async () => {

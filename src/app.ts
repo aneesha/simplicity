@@ -36,6 +36,8 @@ export class Simplicity implements SimplicityApp {
   private http: HttpClient;
   private elSelector: string;
   private defaultTransition: TransitionType;
+  private templateDir: string | undefined;
+  private preloadTemplatesOnStart: boolean;
   private started = false;
 
   constructor(el: string | SimplicityConfig = '#app') {
@@ -43,6 +45,8 @@ export class Simplicity implements SimplicityApp {
 
     this.elSelector = config.el || '#app';
     this.defaultTransition = config.transition || 'none';
+    this.templateDir = config.templateDir;
+    this.preloadTemplatesOnStart = config.preloadTemplates || false;
 
     this.templateEngine = new TemplateEngine();
     this.router = new Router(config.mode || 'hash');
@@ -169,15 +173,49 @@ export class Simplicity implements SimplicityApp {
   }
 
   /**
+   * Load a template from a file. Fetches from `{templateDir}/{name}.html`
+   * or from a custom path if provided.
+   */
+  async loadTemplate(name: string, path?: string): Promise<void> {
+    const url = path || this.resolveTemplatePath(name);
+    await this.templateEngine.registerFromUrl(name, url);
+  }
+
+  /**
+   * Load multiple templates in parallel from the template directory.
+   */
+  async loadTemplates(...names: string[]): Promise<void> {
+    await Promise.all(names.map((name) => this.loadTemplate(name)));
+  }
+
+  /** Resolve the URL for a template file */
+  private resolveTemplatePath(name: string): string {
+    const dir = this.templateDir || './templates';
+    return `${dir}/${name}.html`;
+  }
+
+  /**
    * Start the application.
    * Initializes the view, sets up the router, and renders the initial route.
+   * If `preloadTemplates` is enabled, fetches all unregistered route templates first.
    */
-  start(): void {
+  async start(): Promise<void> {
     if (this.started) return;
 
     const rootEl = document.querySelector(this.elSelector) as HTMLElement;
     if (!rootEl) {
       throw new Error(`Root element "${this.elSelector}" not found`);
+    }
+
+    // Preload unregistered route templates if enabled
+    if (this.preloadTemplatesOnStart && this.templateDir) {
+      const routes = this.router.getRoutes();
+      const unregistered = routes
+        .map((r) => r.template)
+        .filter((name) => !this.templateEngine.has(name));
+      if (unregistered.length > 0) {
+        await this.loadTemplates(...unregistered);
+      }
     }
 
     this.view = new View(rootEl);
@@ -228,6 +266,19 @@ export class Simplicity implements SimplicityApp {
     templateContext._params = match.params;
     templateContext._query = match.query;
     templateContext._path = path;
+
+    // Auto-load template from file if not registered and templateDir is set
+    if (!this.templateEngine.has(match.route.template) && this.templateDir) {
+      try {
+        await this.loadTemplate(match.route.template);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        await this.view.renderPage(
+          `<h1>Template Error</h1><p>Could not load template "${match.route.template}": ${msg}</p>`
+        );
+        return;
+      }
+    }
 
     const html = this.templateEngine.render(match.route.template, templateContext);
     const transition = match.route.transition || this.defaultTransition;

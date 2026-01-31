@@ -1,0 +1,18 @@
+{% extends "layout" %}
+{% block content %}
+  <section class="hero">
+    <h1>{{ title }}</h1>
+    <p>{{ message }}</p>
+    <a href="#/about" role="button">Learn More</a>
+  </section>
+  <div class="grid">
+    <article class="card">
+      <h3>File Templates</h3>
+      <p>This page was loaded from <code>templates/home.html</code> using <code>fetch()</code>.</p>
+    </article>
+    <article class="card">
+      <h3>Auto-Loading</h3>
+      <p>Templates are fetched on demand when a route is visited, or preloaded at startup.</p>
+    </article>
+  </div>
+{% endblock %}

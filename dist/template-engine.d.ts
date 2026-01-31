@@ -21,6 +21,8 @@ export declare class TemplateEngine {
     addFilter(name: string, fn: (...args: unknown[]) => unknown): void;
     /** Add a global variable accessible in all templates */
     addGlobal(name: string, value: unknown): void;
+    /** Register a template by fetching its content from a URL */
+    registerFromUrl(name: string, url: string): Promise<void>;
     /** Get the underlying Nunjucks environment for advanced usage */
     getEnvironment(): nunjucks.Environment;
 }

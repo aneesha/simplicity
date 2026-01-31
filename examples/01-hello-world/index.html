@@ -5,6 +5,58 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Simplicity - Hello World</title>
   <link rel="stylesheet" href="../../dist/simplicity.css">
+  <style>
+    :root {
+      --pico-primary: #e65100;
+      --pico-primary-hover: #bf360c;
+    }
+    body {
+      background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+      margin: 0;
+      min-height: 100vh;
+    }
+    nav {
+      background: linear-gradient(135deg, #e65100, #bf360c);
+      padding: 0.75rem 1.5rem;
+      border-radius: 0 0 12px 12px;
+    }
+    nav ul li strong { color: #fff; }
+    main {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    .hero {
+      background: linear-gradient(135deg, #e65100, #ff8f00);
+      color: #fff;
+      padding: 3rem 2rem;
+      border-radius: 16px;
+      text-align: center;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 32px rgba(230, 81, 0, 0.25);
+    }
+    .hero h1 {
+      color: #fff;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .hero p { color: rgba(255,255,255,0.9); font-size: 1.15rem; }
+    .info-card {
+      background: #fff;
+      padding: 1.5rem 2rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+      border-left: 4px solid #e65100;
+    }
+    .info-card p { color: #5d4037; }
+    code {
+      background: #fff3e0;
+      color: #bf360c;
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+  </style>
 </head>
 <body>
   <div id="app"></div>
@@ -22,9 +74,14 @@
         </nav>
       </header>
       <main>
-        <h1>{{ title }}</h1>
-        <p>{{ message }}</p>
-        <p>This is the simplest possible Simplicity app — one route, one template.</p>
+        <div class="hero">
+          <h1>{{ title }}</h1>
+          <p>{{ message }}</p>
+        </div>
+        <div class="info-card">
+          <p>This is the simplest possible Simplicity app — one route, one template.</p>
+          <p>Just <code>app.template()</code>, <code>app.route()</code>, and <code>app.start()</code>.</p>
+        </div>
       </main>
     `);
 

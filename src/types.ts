@@ -134,6 +134,10 @@ export interface SimplicityConfig {
   transition?: TransitionType;
   /** HTTP client config */
   http?: HttpClientConfig;
+  /** Base directory for template files (default: './templates') */
+  templateDir?: string;
+  /** Eagerly load all route templates on start() */
+  preloadTemplates?: boolean;
 }
 
 /** Interface for the Simplicity app (used in RouteContext) */
@@ -141,4 +145,6 @@ export interface SimplicityApp {
   navigate(path: string): void;
   renderSection(name: string, html: string): void;
   template(name: string, content?: string): string | SimplicityApp;
+  loadTemplate(name: string, path?: string): Promise<void>;
+  loadTemplates(...names: string[]): Promise<void>;
 }

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simplicity - File Templates</title>
+  <link rel="stylesheet" href="../../dist/simplicity.css">
+  <style>
+    :root {
+      --pico-primary: #00897b;
+      --pico-primary-hover: #00695c;
+    }
+    body { background: #e0f2f1; margin: 0; }
+    nav {
+      background: linear-gradient(135deg, #00897b, #004d40);
+      padding: 0.75rem 1.5rem;
+      border-radius: 0 0 12px 12px;
+    }
+    nav ul li strong, nav ul li a { color: #fff; }
+    nav ul li a:hover { color: #b2dfdb; }
+    main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    .hero {
+      background: linear-gradient(135deg, #00897b, #26a69a);
+      color: #fff;
+      padding: 3rem 2rem;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .hero h1 { color: #fff; margin-bottom: 0.5rem; }
+    .hero a[role="button"] {
+      background: #fff;
+      color: #00897b;
+      border: none;
+      font-weight: 600;
+    }
+    .hero a[role="button"]:hover { background: #e0f2f1; }
+    .card {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      border-left: 4px solid #00897b;
+    }
+    .card h3 { color: #00897b; margin-top: 0; }
+    article { background: #fff; border-radius: 10px; padding: 1.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    table { background: #fff; border-radius: 10px; overflow: hidden; }
+    thead { background: #00897b; color: #fff; }
+    thead th { color: #fff; }
+    code { background: #e0f2f1; color: #00695c; padding: 0.15em 0.4em; border-radius: 4px; font-size: 0.9em; }
+    pre code { background: #263238; color: #a5d6a7; display: block; padding: 1rem; border-radius: 8px; }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: #607d8b;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script src="../../dist/simplicity.iife.js"></script>
+  <script>
+    const app = new Simplicity({
+      el: '#app',
+      templateDir: './templates',   // templates are in ./templates/{name}.html
+      transition: 'fade',
+    });
+
+    // Layout is registered inline — file templates extend it
+    app.layout('layout', `
+      <header>
+        <nav>
+          <ul>
+            <li><strong>File Templates</strong></li>
+          </ul>
+          <ul>
+            <li><a href="#/">Home</a></li>
+            <li><a href="#/about">About</a></li>
+          </ul>
+        </nav>
+      </header>
+      <main>
+        {% block content %}{% endblock %}
+      </main>
+      <footer>
+        <p>Built with Simplicity &mdash; templates loaded from files</p>
+      </footer>
+    `);
+
+    // Routes reference template names — Simplicity auto-fetches them
+    app.route('/', 'home', () => ({
+      title: 'Welcome to File Templates',
+      message: 'Templates loaded from separate .html files via fetch().',
+    }));
+
+    app.route('/about', 'about');
+
+    app.start();
+  </script>
+</body>
+</html>

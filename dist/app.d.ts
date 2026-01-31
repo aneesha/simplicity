@@ -22,6 +22,8 @@ export declare class Simplicity implements SimplicityApp {
     private http;
     private elSelector;
     private defaultTransition;
+    private templateDir;
+    private preloadTemplatesOnStart;
     private started;
     constructor(el?: string | SimplicityConfig);
     /**
@@ -82,10 +84,22 @@ export declare class Simplicity implements SimplicityApp {
      */
     getTemplateEngine(): TemplateEngine;
     /**
+     * Load a template from a file. Fetches from `{templateDir}/{name}.html`
+     * or from a custom path if provided.
+     */
+    loadTemplate(name: string, path?: string): Promise<void>;
+    /**
+     * Load multiple templates in parallel from the template directory.
+     */
+    loadTemplates(...names: string[]): Promise<void>;
+    /** Resolve the URL for a template file */
+    private resolveTemplatePath;
+    /**
      * Start the application.
      * Initializes the view, sets up the router, and renders the initial route.
+     * If `preloadTemplates` is enabled, fetches all unregistered route templates first.
      */
-    start(): void;
+    start(): Promise<void>;
     /**
      * Stop the application and clean up listeners.
      */

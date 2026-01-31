@@ -5,6 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Simplicity - Transitions</title>
   <link rel="stylesheet" href="../../dist/simplicity.css">
+  <style>
+    :root {
+      --pico-primary: #7b1fa2;
+      --pico-primary-hover: #6a1b9a;
+    }
+    body {
+      background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+      margin: 0;
+      min-height: 100vh;
+    }
+    nav {
+      background: linear-gradient(135deg, #7b1fa2, #4a148c);
+      padding: 0.75rem 1.5rem;
+      border-radius: 0 0 12px 12px;
+    }
+    nav ul li strong { color: #fff; }
+    nav ul li a { color: #e1bee7; }
+    nav ul li a:hover { color: #fff; }
+    main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    h1 { color: #7b1fa2; }
+    h3 { color: #9c27b0; }
+    article {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 16px rgba(123, 31, 162, 0.1);
+      border-top: 3px solid #7b1fa2;
+    }
+    .grid article { border-top: 3px solid #9c27b0; }
+    code {
+      background: #f3e5f5;
+      color: #6a1b9a;
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #2d1b4e;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    pre code {
+      background: transparent;
+      color: #ce93d8;
+      display: block;
+      padding: 1rem;
+    }
+    ul li { margin-bottom: 0.3rem; }
+    ul li code { font-weight: 600; }
+    p {
+      color: #4a148c;
+    }
+  </style>
 </head>
 <body>
   <div id="app"></div>

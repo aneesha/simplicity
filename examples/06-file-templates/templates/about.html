@@ -1,0 +1,33 @@
+{% extends "layout" %}
+{% block content %}
+  <h1>About File Templates</h1>
+  <p>This template was loaded from <code>templates/about.html</code>.</p>
+  <h2>How It Works</h2>
+  <ol>
+    <li>Set <code>templateDir</code> in the app config to point to your templates folder</li>
+    <li>Register routes referencing template names (without <code>.html</code> extension)</li>
+    <li>Simplicity auto-fetches templates via <code>fetch()</code> when a route is visited</li>
+    <li>Templates are cached after first load</li>
+  </ol>
+  <h2>API Methods</h2>
+  <table>
+    <thead>
+      <tr><th>Method</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>app.loadTemplate(name)</code></td>
+        <td>Load a single template from the template directory</td>
+      </tr>
+      <tr>
+        <td><code>app.loadTemplate(name, path)</code></td>
+        <td>Load a template from a custom file path</td>
+      </tr>
+      <tr>
+        <td><code>app.loadTemplates(...names)</code></td>
+        <td>Load multiple templates in parallel</td>
+      </tr>
+    </tbody>
+  </table>
+  <a href="#/">&larr; Back Home</a>
+{% endblock %}
