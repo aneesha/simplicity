@@ -26,3 +26,6 @@ export { TemplateEngine } from './template-engine.js';
 
 // Router
 export { Router } from './router.js';
+
+// Transitions
+export { enter, leave, swap } from './transitions.js';

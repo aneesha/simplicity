@@ -1,0 +1,57 @@
+/* Simplicity Framework Transitions */
+
+/* Fade transition */
+.simplicity-fade-enter {
+  opacity: 0;
+}
+.simplicity-fade-enter-active {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+.simplicity-fade-leave {
+  opacity: 1;
+}
+.simplicity-fade-leave-active {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Slide left transition */
+.simplicity-slide-left-enter {
+  transform: translateX(100%);
+  opacity: 0;
+}
+.simplicity-slide-left-enter-active {
+  transform: translateX(0);
+  opacity: 1;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.simplicity-slide-left-leave {
+  transform: translateX(0);
+  opacity: 1;
+}
+.simplicity-slide-left-leave-active {
+  transform: translateX(-100%);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Slide up transition */
+.simplicity-slide-up-enter {
+  transform: translateY(30px);
+  opacity: 0;
+}
+.simplicity-slide-up-enter-active {
+  transform: translateY(0);
+  opacity: 1;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.simplicity-slide-up-leave {
+  transform: translateY(0);
+  opacity: 1;
+}
+.simplicity-slide-up-leave-active {
+  transform: translateY(-30px);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
