@@ -32,3 +32,6 @@ export { enter, leave, swap } from './transitions.js';
 
 // View
 export { View } from './view.js';
+
+// HTTP Client
+export { HttpClient } from './http-client.js';
