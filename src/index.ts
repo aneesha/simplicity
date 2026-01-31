@@ -29,3 +29,6 @@ export { Router } from './router.js';
 
 // Transitions
 export { enter, leave, swap } from './transitions.js';
+
+// View
+export { View } from './view.js';
